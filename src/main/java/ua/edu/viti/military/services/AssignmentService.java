@@ -25,24 +25,20 @@ public class AssignmentService {
     private final VehicleRepository vehicleRepo;
     private final DriverRepository driverRepo;
     private final VehicleAssignmentRepository assignmentRepo;
-    private final AssignmentMapper assignmentMapper; // Інжектуємо маппер
+    private final AssignmentMapper assignmentMapper;
 
-    // --- Створення призначення (Виїзд) ---
     @Transactional
     public AssignmentResponseDTO createAssignment(CreateAssignmentDTO request) {
-        // Отримуємо сутності по ID з DTO
         Vehicle vehicle = vehicleRepo.findById(request.getVehicleId())
                 .orElseThrow(() -> new RuntimeException("Vehicle not found"));
         Driver driver = driverRepo.findById(request.getDriverId())
                 .orElseThrow(() -> new RuntimeException("Driver not found"));
 
-        // Перевірки (Валідація)
         validateDriverIsActive(driver);
         validateDriverIsNotBusy(driver);
         validateVehicleMaintenance(vehicle);
         validateDriverCategoryCompatibility(driver, vehicle);
 
-        // Створення Entity
         VehicleAssignment assignment = VehicleAssignment.builder()
                 .vehicle(vehicle)
                 .driver(driver)
@@ -50,12 +46,10 @@ public class AssignmentService {
                 .startMileage(vehicle.getMileage())
                 .build();
 
-        // Зберігаємо та перетворюємо в DTO
         VehicleAssignment savedAssignment = assignmentRepo.save(assignment);
         return assignmentMapper.toDto(savedAssignment);
     }
 
-    // --- Завершення призначення (Повернення в парк) ---
     @Transactional
     public AssignmentResponseDTO completeAssignment(Long assignmentId, CompleteAssignmentDTO request) {
         VehicleAssignment assignment = assignmentRepo.findById(assignmentId)
@@ -65,11 +59,9 @@ public class AssignmentService {
             throw new BusinessRuleException("Цей виїзд вже закрито.");
         }
 
-        // Оновлюємо дані призначення
         assignment.setReturnedAt(LocalDateTime.now());
         assignment.setEndMileage(request.getEndMileage());
 
-        // ОНОВЛЮЄМО ПРОБІГ САМОЇ ТЕХНІКИ (Важливо для ТО)
         Vehicle vehicle = assignment.getVehicle();
         vehicle.setMileage(request.getEndMileage());
         vehicleRepo.save(vehicle);
@@ -77,7 +69,6 @@ public class AssignmentService {
         return assignmentMapper.toDto(assignmentRepo.save(assignment));
     }
 
-    // --- Private validation methods ---
 
     private void validateDriverIsActive(Driver driver) {
         if (!driver.isActive()) {
@@ -92,12 +83,10 @@ public class AssignmentService {
     }
 
     private void validateVehicleMaintenance(Vehicle vehicle) {
-        // Перетворення String номера в логі (якщо потрібно) або використання як є
         int mileageSinceService = vehicle.getMileage() -
                 (vehicle.getLastMaintenanceMileage() != null ? vehicle.getLastMaintenanceMileage() : 0);
 
         if (mileageSinceService > vehicle.getMaintenanceIntervalKm()) {
-            // Передаємо String, бо ми виправили це в Entity
             throw new MaintenanceOverdueException(vehicle.getRegistrationNumber());
         }
     }

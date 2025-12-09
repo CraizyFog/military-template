@@ -13,7 +13,6 @@ public interface AssignmentMapper {
     @Mapping(target = "status", expression = "java(assignment.getReturnedAt() == null ? \"ACTIVE\" : \"COMPLETED\")")
     AssignmentResponseDTO toDto(VehicleAssignment assignment);
 
-    // Логіка розрахунку дистанції прямо в маппері
     default Integer calculateDistance(VehicleAssignment assignment) {
         if (assignment.getEndMileage() == null || assignment.getStartMileage() == null) {
             return 0;

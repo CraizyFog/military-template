@@ -14,12 +14,10 @@ import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring")
 public interface DriverMapper {
-    // Entity -> Response DTO
     @Mapping(target = "fullName", expression = "java(driver.getFirstName() + \" \" + driver.getLastName())")
     @Mapping(source = "openedCategories", target = "openedCategories", qualifiedByName = "mapCategoriesToStrings")
     DriverResponseDTO toDto(Driver driver);
 
-    // Request DTO -> Entity
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "openedCategories", ignore = true) // Категорії сетапимо в сервісі по ID
     @Mapping(target = "active", constant = "true") // Новий водій завжди активний

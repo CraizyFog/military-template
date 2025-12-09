@@ -8,7 +8,7 @@ import lombok.Data;
 public class CompleteAssignmentDTO {
     @NotNull
     @Min(0)
-    private Integer endMileage; // Фінальний пробіг
+    private Integer endMileage;
 
-    private String notes; // Примітки про стан після поїздки
+    private String notes;
 }

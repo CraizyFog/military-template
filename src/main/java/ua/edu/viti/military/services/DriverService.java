@@ -26,7 +26,6 @@ public class DriverService {
     public DriverResponseDTO createDriver(DriverDTO request) {
         Driver driver = driverMapper.toEntity(request);
 
-        // Знаходимо всі категорії за їх ID
         List<VehicleCategory> categories = categoryRepository.findAllById(request.getCategoryIds());
         if (categories.isEmpty()) {
             throw new RuntimeException("Не вказано жодної коректної категорії");

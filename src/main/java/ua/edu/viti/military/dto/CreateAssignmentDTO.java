@@ -11,5 +11,5 @@ public class CreateAssignmentDTO {
     @NotNull(message = "Вкажіть ID водія")
     private Long driverId;
 
-    private String notes; // Початкові примітки
+    private String notes;
 }

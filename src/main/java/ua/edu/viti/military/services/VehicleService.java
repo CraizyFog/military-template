@@ -23,17 +23,13 @@ public class VehicleService {
 
     @Transactional
     public VehicleResponseDTO createVehicle(VehicleDTO request) {
-        // 1. Конвертуємо DTO в Entity (без категорії)
         Vehicle vehicle = vehicleMapper.toEntity(request);
 
-        // 2. Знаходимо категорію в базі
         VehicleCategory category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new RuntimeException("Категорія транспорту не знайдена ID: " + request.getCategoryId()));
 
-        // 3. Встановлюємо зв'язок
         vehicle.setCategory(category);
 
-        // 4. Зберігаємо і повертаємо DTO
         return vehicleMapper.toDto(vehicleRepository.save(vehicle));
     }
 
