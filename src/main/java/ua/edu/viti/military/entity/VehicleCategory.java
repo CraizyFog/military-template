@@ -12,7 +12,9 @@ import java.util.List;
 public class VehicleCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long category_id;
+    @Column(name = "id")
+    private Long id;
+
     @Column(unique = true, nullable = false)
     private String name;
 
