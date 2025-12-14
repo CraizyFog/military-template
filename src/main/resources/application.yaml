@@ -1,4 +1,3 @@
-# Spring Application Configuration
 spring:
   application:
     name: military-api
@@ -9,3 +8,19 @@ spring:
     username: military_user
     password: military_pass
     driver-class-name: org.postgresql.Driver
+
+  # Liquibase (Додаємо цей блок)
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  jpa:
+    generate-ddl: false # Вимикаємо генерацію схем Hibernate-ом
+    hibernate:
+      ddl-auto: none
+
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
