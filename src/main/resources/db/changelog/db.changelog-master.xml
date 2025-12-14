@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <include file="db/changelog/changes/001-create-vehicle-categories.xml"/>
+
+    <include file="db/changelog/changes/002-create-vehicles.xml"/>
+    <include file="db/changelog/changes/003-create-drivers.xml"/>
+    <include file="db/changelog/changes/004-create-assignments.xml"/>
+
+    <include file="db/changelog/changes/005-create-users.xml"/>
+    <include file="db/changelog/changes/006-create-movement-logs.xml"/>
+
+
+    <include file="db/changelog/data/seed-categories.xml"/>
+
+
+</databaseChangeLog>

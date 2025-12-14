@@ -22,6 +22,16 @@ services:
       retries: 5
     networks:
       - military-network
+  redis:
+    image: redis:alpine
+    container_name: military-redis
+    ports:
+      - "6379:6379"  # Важливо: прокидаємо порт назовні, щоб IntelliJ міг підключитися
+    restart: always
+
+
+
+
 
 volumes:
   postgres_data:
